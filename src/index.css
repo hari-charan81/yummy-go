@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+/*
+ * YummyGo Theme Tokens
+ * Colour palette: warm white canvas, soft sunlit cream surfaces,
+ * vibrant orange/red/yellow food accents, and rich espresso text for high contrast.
+ */
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-cream: #FFF6E6;
+  --color-cream-deep: #FDEBD0;
+  --color-canvas: #FFFDF9;
+  --color-ink: #261710;
+  --color-ink-muted: #6B5144;
+  --color-brand-orange: #EA580C;
+  --color-brand-orange-dark: #C2410C;
+  --color-brand-red: #DC2626;
+  --color-brand-yellow: #F59E0B;
+  --color-line: #EFE0C9;
+}
+
+/* Smooth page scrolling and base typography */
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-body);
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+/* Balanced wrapping on headlines to prevent isolated single-word lines */
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+/* Tabular figures so prices and cart totals align neatly */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Soft food-themed surface shadow (single elevation level) */
+.yummy-card-shadow {
+  box-shadow: 0 10px 30px -14px rgba(124, 45, 18, 0.14);
+}
+
+.yummy-card-shadow:hover {
+  box-shadow: 0 18px 36px -14px rgba(194, 65, 12, 0.22);
+}
+
+/* Smooth micro-animations (compositor-only: transform & opacity) */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-fact {
+  animation: fadeSlideUp 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-pop-in {
+  animation: popIn 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-drawer-in {
+  animation: slideInRight 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Respect user motion preferences for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-fact,
+  .animate-pop-in,
+  .animate-drawer-in {
+    animation: none;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

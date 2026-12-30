@@ -1,0 +1,6 @@
+{
+  "name": "YummyGo – Good Food, Good Mood!",
+  "description": "A colourful, modern and interactive food website created as a school exhibition project featuring food categories, search, a demo shopping cart, special offers, fun food facts, and sample food news.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
